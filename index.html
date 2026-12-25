@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis Edge has moved</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0c1410; color: #e8f0ea; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 30rem; padding: 24px; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  a.go, button { display: block; box-sizing: border-box; width: 100%; padding: 14px; border-radius: 12px; font: inherit; font-weight: 600; text-align: center; cursor: pointer; }
+  a.go { background: #c8e64a; color: #0c1410; text-decoration: none; margin: 1.2rem 0 2rem; }
+  button { background: none; color: inherit; border: 1px solid #4a6152; margin-top: 1rem; }
+  p { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tennis Edge has moved</h1>
+  <p>This page no longer updates. Please save the new link.</p>
+  <a class="go" href="https://tennis-edge.dtb2srdnpk.workers.dev/">Open the new Tennis Edge</a>
+  <div id="saved" hidden>
+    <p><b id="count"></b></p>
+    <p>To keep them, download a backup here. Then open the new page, go to My bets, tap Restore and pick that file.</p>
+    <button id="backup">Back up my bets</button>
+  </div>
+</main>
+<script>
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const bets = read("te_bets", []);
+  if (Array.isArray(bets) && bets.length) {
+    document.getElementById("count").textContent = `You have ${bets.length} logged bet${bets.length === 1 ? "" : "s"} saved in this browser.`;
+    document.getElementById("saved").hidden = false;
+  }
+  document.getElementById("backup").onclick = () => {
+    const blob = new Blob([JSON.stringify({ bets, settings: read("te_settings", null) })], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "tennis-edge-bets.json";
+    a.click();
+  };
+</script>
+</body>
+</html>
