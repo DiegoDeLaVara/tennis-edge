@@ -523,7 +523,7 @@ function renderPicks() {
     <p class="note" style="margin:6px 2px">Near-certain, not certain. On 8,000 Kalshi matches this filter won 93–94% of the time (95–96% at 90%+) and made a small profit (+1.4% / +2.0%) at the real price. That's because big favourites are slightly under-priced. Djokovic at 90% lost today, so keep stakes small and never chain them into a big parlay.</p>`;
   h += `<h2 class="sec">✅ Bets to take now <span>${takes.length ? takes.length + " right now" : "none right now"}</span></h2>`;
   h += takes.length ? `<div class="card list">${takes.map(takeCard).join("")}</div>`
-    : `<div class="card empty">Nothing to take right now — that's the normal state. Bets only appear here when a price is clearly off; the board checks every ~10 minutes.</div>`;
+    : `<div class="card empty">Nothing to take right now — that's the normal state. Bets only appear here when a price is clearly off; the board checks about once an hour.</div>`;
   const dropped = (B.dropped || []).filter(d => d.start > now);
   if (dropped.length) h += `<h2 class="sec">⛔ No longer a bet <span>was a TAKE earlier, not any more</span></h2><div class="card list">${dropped.map(d => `<div class="pick">
       <div><div class="what" style="color:var(--mute)">${esc(d.label)}</div><div class="sub">${esc(d.names.join(" vs "))} · ${esc(d.tourney)} · ${dayOf(d.start)} ${when(d.start)}</div></div>
@@ -1023,7 +1023,7 @@ function renderGuide() {
   return `<h2 class="sec">How to bet with this board</h2><div class="card" style="padding:12px 14px;font-size:14px">
   <ol style="margin:0;padding-left:18px">
     <li><b>Set your unit:</b> My bets → Bankroll &amp; units. Use money you can afford to lose; 1 unit = 1% of it.</li>
-    <li><b>Check Picks 2–3 times a day</b> (prices change; the board refreshes every ~10 min). Bet only green <b>TAKE</b> cards, only at the price shown <b>or better</b>, and only the units shown.</li>
+    <li><b>Check Picks 2–3 times a day</b> (prices change; the board refreshes about once an hour while the PC running it is on). Bet only green <b>TAKE</b> cards, only at the price shown <b>or better</b>, and only the units shown.</li>
     <li><b>Books tab:</b> sportsbook prices that beat Pinnacle are the best-proven edge. Bet them at that book if the price is still there.</li>
     <li><b>🔒 Locks:</b> win ~94% but pay little. Bet them as singles at the listed price; never chain several into a parlay.</li>
     <li><b>💰 Underdog value:</b> lose about 3 in 4 and still profit over time. Keep them small and judge them after 100+ bets, not 5.</li>
@@ -1255,7 +1255,7 @@ async function load() {
     if (B) nb.matches.forEach(m => { const o = B.matches.find(x => x.id === m.id); if (o && o._live) m._live = o._live; });
     B = nb;
     try { const r2 = await fetch("sportsbook.json?t=" + Date.now(), { cache: "no-store" }); if (r2.ok) SB = await r2.json(); } catch {}
-    $("#upd").innerHTML = `Updated <b>${ago(B.generated)}</b><br>${B.n_matches} matches · refreshes ~10 min`;
+    $("#upd").innerHTML = `Updated <b>${ago(B.generated)}</b><br>${B.n_matches} matches · refreshes about hourly`;
     render();
   } catch (e) {
     $("#upd").textContent = "Couldn't load the board — retrying";
@@ -1264,7 +1264,7 @@ async function load() {
 }
 load();
 setInterval(load, 5 * 60 * 1000);
-setInterval(() => { if (B) $("#upd").innerHTML = `Updated <b>${ago(B.generated)}</b><br>${B.n_matches} matches · refreshes ~10 min`; }, 30000);
+setInterval(() => { if (B) $("#upd").innerHTML = `Updated <b>${ago(B.generated)}</b><br>${B.n_matches} matches · refreshes about hourly`; }, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 </script>
 </body>

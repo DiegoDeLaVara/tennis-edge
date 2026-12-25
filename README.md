@@ -1,7 +1,7 @@
 # Tennis Edge
 
-A tennis betting board for Kalshi that refreshes itself every ~20 minutes in GitHub Actions and publishes a
-phone-friendly page on GitHub Pages. No PC or Claude session needs to be running.
+A tennis betting board for Kalshi. `tools/pc_refresh.py` runs on a PC about once an hour through Windows Task
+Scheduler and publishes the finished page to Cloudflare. GitHub Actions no longer runs the refresh.
 
 ## What runs where
 
@@ -10,11 +10,11 @@ phone-friendly page on GitHub Pages. No PC or Claude session needs to be running
 | `tools/build_history.py` | local, once | Replays ~1.6M matches (Sackmann archive to 2026-06, then TennisMyLife, ESPN and Kalshi results) into `state/ratings.json.gz` |
 | `tools/fit.py` | local | Walk-forward fit of the pre-match model -> `model/coef.json` |
 | `tools/kalshi_collect.py`, `tools/kalshi_backtest.py` | local | Pre-match bid/ask and trade tape for settled Kalshi matches; tests model, market blend and money-flow rules against real prices (`--write` stores the blend) |
-| `edge/refresh.py` | cloud, every 20 min | New results -> ratings; prices every open Kalshi tennis market (match, sets, games, set score); money flow; Polymarket smart wallets; picks with units; paper record |
-| `site/index.html` | GitHub Pages | Picks, Matches, My bets (tracker, stored on the phone), Model record, How |
+| `edge/refresh.py` | PC, hourly | New results -> ratings; prices every open Kalshi tennis market (match, sets, games, set score); money flow; Polymarket smart wallets; picks with units; paper record |
+| `site/index.html` | Cloudflare | Picks, Matches, My bets (tracker, stored on the phone), Model record, How |
 
-Rolling state (`ratings.json.gz`, `log.json`, `smart.json`, `settled.json`) lives on the `gh-pages` branch next to
-`board.json`; the branch is force-pushed each run so it never grows.
+Rolling state (`ratings.json.gz`, `log.json`, `smart.json`, `settled.json`) stays on the PC in `pub/`, with daily
+backups in `work/backups`. `gh-pages` only holds the "moved" page from `tools/moved`.
 
 ## Model in one paragraph
 

@@ -1,0 +1,6 @@
+{
+  "name": "tennis-edge-host",
+  "private": true,
+  "description": "Uploads the finished Tennis Edge page to Cloudflare. Used by tools/pc_refresh.py.",
+  "dependencies": { "wrangler": "4.177.0" }
+}
